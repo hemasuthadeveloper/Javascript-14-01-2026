@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <title>task 50</title>
+    <style>
+.dark {
+  background-color: #121212;
+  color: white;
+}
+section{background:#fff;padding:15px;margin-bottom:20px;border-radius:6px}
+h2{margin-bottom:10px}
+input,select,button{margin:5px 0;padding:5px}
+.card{display:inline-block;padding:10px;background:#eee;margin:5px}
+.dark{background:#222;color:#fff}
+.hidden{display:none}
+</style>
+<h1>1.Build a Login System with validation and session handling using localStorage.</h1>
+<input id="user" placeholder="Username"><br><br>
+<input id="pass" type="password" placeholder="Password"><br><br>
+<button onclick="login()">Login</button>
+<p id="msg"></p>
+<hr>
+<script>
+const savedUser = "admin";
+const savedPass = "1234";
+
+function login() {
+  let u = user.value;
+  let p = pass.value;
+
+  if (u === savedUser && p === savedPass) {
+    localStorage.setItem("loggedIn", "true");
+    msg.innerText = "Login Successful";
+  } else {
+    msg.innerText = "Invalid credentials";
+  }
+}
+
+</script>
+<!-- task 2 -->
+ <h1>2.Create a CRUD App to manage users with add, edit, delete features.</h1>
+ <input id="name" placeholder="Name">
+<button onclick="add()">Add</button>
+<ul id="list"></ul><hr>
+<script>
+let users = JSON.parse(localStorage.getItem("users")) || [];
+
+function render() {
+  list.innerHTML = "";
+  users.forEach((u, i) => {
+    list.innerHTML += `
+      <li>${u}
+      <button onclick="edit(${i})">Edit</button>
+      <button onclick="del(${i})">Delete</button></li>`;
+  });
+  localStorage.setItem("users", JSON.stringify(users));
+}
+
+function add() {
+  users.push(name.value);
+  name.value = "";
+  render();
+}
+
+function edit(i) {
+  users[i] = prompt("Edit name", users[i]);
+  render();
+}
+
+function del(i) {
+  users.splice(i,1);
+  render();
+}
+render();
+</script>
+<!-- task 3 -->
+ <h1>3.Build a Dynamic Table App with search and row filtering.</h1>
+ <input onkeyup="search()" id="search" placeholder="Search">
+<table border="1" id="table">
+<tr><td>Apple</td></tr>
+<tr><td>Banana</td></tr>
+<tr><td>Orange</td></tr>
+</table><hr>
+<script>
+    function search() {
+  let val = search.value.toLowerCase();
+  document.querySelectorAll("tr").forEach(row => {
+    row.style.display = row.innerText.toLowerCase().includes(val) ? "" : "none";
+  });
+}
+</script>
+<!-- task 4 -->
+ <h1>4.Create a Form Validation App with custom error handling.</h1>
+ <form onsubmit="return validate()">
+<input id="email" placeholder="Email">
+<p id="err" style="color:red"></p>
+<button>Submit</button>
+</form><hr>
+<script>
+function validate() {
+  if (!email.value.includes("@")) {
+    err.innerText = "Invalid email!";
+    return false;
+  }
+  alert("Form submitted");
+}
+</script>
+<!-- task 5 -->
+ <h1>5.Build a To-Do App with persistent data storage.</h1>
+ <input id="task">
+<button onclick="add()">Add</button>
+<ul id="todos"></ul><hr>
+<script>
+let todo = JSON.parse(localStorage.getItem("todo")) || [];
+
+function render() {
+  todos.innerHTML = "";
+  todo.forEach((t,i)=>{
+    todos.innerHTML += `<li>${t} <button onclick="del(${i})">X</button></li>`;
+  });
+  localStorage.setItem("todo", JSON.stringify(todo));
+}
+function add(){ todo.push(task.value); task.value=""; render(); }
+function del(i){ todo.splice(i,1); render(); }
+render();
+</script>
+<!-- task 6 -->
+ <h1>6.Create a Theme Switcher with saved preference.</h1>
+<button onclick="toggle()">Toggle Theme</button><hr>
+
+<script>
+document.body.className = localStorage.getItem("theme") || "";
+
+function toggle() {
+  let t = document.body.className === "dark" ? "" : "dark";
+  document.body.className = t;
+  localStorage.setItem("theme", t);
+}
+</script>
+<!-- task 7 -->
+<h1>7.Build a Pagination App for a data list.</h1>
+
+<ul id="pageList"></ul>
+<button onclick="prevPage()">Prev</button>
+<button onclick="nextPage()">Next</button><hr>
+
+<script>
+let data = Array.from({length:20},(_,i)=>"Item "+(i+1));
+let page = 0, size = 5;
+
+function showPage(){
+  pageList.innerHTML = "";
+  data
+    .slice(page * size, page * size + size)
+    .forEach(item => {
+      pageList.innerHTML += `<li>${item}</li>`;
+    });
+}
+
+function nextPage(){
+  if ((page + 1) * size < data.length) {
+    page++;
+    showPage();
+  }
+}
+
+function prevPage(){
+  if (page > 0) {
+    page--;
+    showPage();
+  }
+}
+
+showPage();
+</script>
+<!-- task 8 -->
+ <h1>8.Create a Modal Management App with reusable modals.</h1>
+ <button onclick="openModal()">Open</button>
+
+<div id="modal" class="modal">
+  <div class="box">
+    <p>Hello Modal</p>
+    <button onclick="closeModal()">Close</button>
+  </div>
+</div><hr>
+
+<style>
+.modal { display:none; position:fixed; inset:0; background:#0008; }
+.box { background:#fff; margin:100px auto; padding:20px; width:200px; }
+</style>
+
+<script>
+function openModal(){ modal.style.display="block"; }
+function closeModal(){ modal.style.display="none"; }
+</script>
+<!-- task 9 -->
+ <h1>9.Build a Multi-Step Form with validation per step.</h1>
+
+<div id="step1">
+  <input id="stepName" placeholder="Name">
+  <button onclick="nextStep()">Next</button>
+</div>
+
+<div id="step2" style="display:none">
+  <input id="age" placeholder="Age">
+  <button onclick="submitForm()">Submit</button>
+</div><hr>
+
+<script>
+function nextStep(){
+  if(!stepName.value){
+    alert("Enter name");
+    return;
+  }
+  step1.style.display = "none";
+  step2.style.display = "block";
+}
+
+function submitForm(){
+  if(!age.value){
+    alert("Enter age");
+    return;
+  }
+  alert("Form Submitted");
+}
+</script>
+<!-- task 10 -->
+ <h1>10.Create a Dashboard Layout App with sidebar navigation.</h1>
+
+<div class="dashboard">
+  <div class="sidebar">
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('profile')">Profile</button>
+    <button onclick="showPage('settings')">Settings</button>
+  </div>
+
+  <div class="content" id="dashboardContent">
+    <h2>Home</h2>
+    <p>Welcome to the dashboard</p>
+  </div>
+</div><hr>
+
+<style>
+.dashboard {
+  display: flex;
+  width: 100%;
+  min-height: 300px;
+  border: 1px solid #ccc;
+}
+
+.sidebar {
+  width: 200px;
+  background: #2c2c2c;
+  padding: 15px;
+}
+
+.sidebar button {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 10px;
+  background: #444;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.sidebar button:hover {
+  background: #666;
+}
+
+.content {
+  flex: 1;
+  padding: 20px;
+  background: #f4f4f4;
+}
+</style>
+
+<script>
+function showPage(page) {
+  const content = document.getElementById("dashboardContent");
+
+  if (page === "home") {
+    content.innerHTML = "<h2>Home</h2><p>Welcome to the dashboard</p>";
+  }
+  else if (page === "profile") {
+    content.innerHTML = "<h2>Profile</h2><p>User profile details here</p>";
+  }
+  else if (page === "settings") {
+    content.innerHTML = "<h2>Settings</h2><p>Application settings here</p>";
+  }
+}
+</script>
+<!-- task 11 -->
+<h1>11.Build a Search Suggestion App with real-time filtering.</h1>
+
+<input id="fruitSearch" onkeyup="suggestFruit()" placeholder="Search fruit">
+<ul id="suggestions"></ul><hr>
+
+<script>
+const fruits = ["Apple", "Banana", "Orange", "Grapes", "Mango"];
+
+function suggestFruit() {
+  const val = fruitSearch.value.toLowerCase();
+  suggestions.innerHTML = "";
+
+  if (!val) return;
+
+  fruits
+    .filter(item => item.toLowerCase().includes(val))
+    .forEach(item => {
+      suggestions.innerHTML += `<li>${item}</li>`;
+    });
+}
+</script>
+<!-- task 12 -->
+ <h1>12.Create a Password Strength Analyzer.</h1>
+ <input type="password" onkeyup="check()" id="pass">
+<p id="strength"></p><hr>
+
+<script>
+function check() {
+  let p = pass.value;
+  let s = "Weak";
+  if (p.length > 8 && /[A-Z]/.test(p) && /\d/.test(p)) s = "Strong";
+  else if (p.length > 5) s = "Medium";
+  strength.innerText = s;
+}
+</script>
+<!-- task 13 -->
+ <h1>13.Build a Notification System with auto-dismiss.</h1>
+ <button onclick="notify()">Notify</button>
+<div id="box"></div><hr>
+
+<script>
+function notify() {
+  let n = document.createElement("div");
+  n.innerText = "Notification!";
+  n.style.background = "#333";
+  n.style.color = "#fff";
+  n.style.padding = "10px";
+  box.appendChild(n);
+  setTimeout(()=>n.remove(), 3000);
+}
+</script>
+<!-- task 14 -->
+ <h1>14.Create a Form Auto-Save App.</h1>
+ <textarea onkeyup="save()" id="note"></textarea><hr>
+
+<script>
+note.value = localStorage.getItem("note") || "";
+
+function save() {
+  localStorage.setItem("note", note.value);
+}
+</script>
+<!-- task 15 -->
+ <h1>15.Build a User Profile Editor with live preview.</h1>
+ <input onkeyup="update()" id="name" placeholder="Name">
+<input onkeyup="update()" id="bio" placeholder="Bio">
+
+<h3 id="pname"></h3>
+<p id="pbio"></p><hr>
+
+<script>
+function update() {
+  pname.innerText = name.value;
+  pbio.innerText = bio.value;
+}
+</script>
+<!-- task 16 -->
+ <h1>16.Create a Sortable Table App.</h1>
+ <table border="1">
+<tr><th onclick="sort()">Name</th></tr>
+<tr><td>Charlie</td></tr>
+<tr><td>Apple</td></tr>
+<tr><td>Banana</td></tr>
+</table><hr>
+
+<script>
+function sort() {
+  let rows = [...document.querySelectorAll("tr")].slice(1);
+  rows.sort((a,b)=>a.innerText.localeCompare(b.innerText));
+  rows.forEach(r=>document.querySelector("table").appendChild(r));
+}
+</script>
+<!-- task 17 -->
+ <h1>17.Build a Responsive Navbar App.</h1>
+ <button onclick="toggle()">☰</button>
+<nav id="nav">
+  <a href="#">Home</a>
+  <a href="#">About</a>
+</nav><hr>
+
+<style>
+#nav { display:none; }
+@media(min-width:600px){ #nav{display:block;} }
+</style>
+
+<script>
+function toggle() {
+  nav.style.display = nav.style.display==="block" ? "none" : "block";
+}
+</script>
+<!-- task 18 -->
+ <h1>18.Create a Role-Based UI Access App.</h1>
+ <button onclick="login('admin')">Admin</button>
+<button onclick="login('user')">User</button>
+
+<div id="admin" style="display:none">Admin Panel</div><hr>
+
+<script>
+function login(role) {
+  if (role === "admin") admin.style.display = "block";
+  else admin.style.display = "none";
+}
+</script>
+<!-- task 19 -->
+ <h1>19.Build a Cart Logic App.</h1>
+ <button onclick="add()">Add Item</button>
+<p>Items: <span id="count">0</span></p><hr>
+
+<script>
+let c = 0;
+function add() {
+  c++;
+  count.innerText = c;
+}
+</script>
+<!-- task 20 -->
+ <h1>20.Create a Reusable Component System using JS functions.</h1>
+ <div id="app"></div><hr>
+
+<script>
+function Card(title, content) {
+  return `
+    <div style="border:1px solid #ccc;padding:10px;margin:10px">
+      <h3>${title}</h3>
+      <p>${content}</p>
+    </div>`;
+}
+
+app.innerHTML += Card("Card 1","Hello");
+app.innerHTML += Card("Card 2","Reusable");
+</script>
+<!-- task 21 -->
+ <h1>21.Build a Data Dashboard with summary cards.</h1>
+ <div class="card">Users: <span id="users">120</span></div>
+<div class="card">Orders: <span id="orders">45</span></div>
+<div class="card">Revenue: ₹<span id="rev">12000</span></div>
+
+<style>
+.card{display:inline-block;padding:20px;margin:10px;
+background:#f4f4f4;border-radius:6px;}
+</style>
+<!-- task 22 -->
+ <h1>22.Create a Confirmation Dialog System.</h1>
+ <button onclick="confirmAction()">Delete</button><hr>
+
+<script>
+function confirmAction() {
+  if(confirm("Are you sure?")) {
+    alert("Deleted!");
+  }
+}
+</script>
+<!-- task 23 -->
+ <h1>23.Build a Image Upload & Preview App.</h1>
+ <input type="file" onchange="preview(event)">
+<br><img id="img" width="200"><hr>
+
+<script>
+function preview(e) {
+  img.src = URL.createObjectURL(e.target.files[0]);
+}
+</script>
+<!-- task 24 -->
+ <h1>24.Create a Form Submission Tracker.</h1>
+
+<form onsubmit="trackForm(event)">
+  <input placeholder="Name">
+  <button>Submit</button>
+</form>
+
+<p>Total Submissions: <span id="submitCount">0</span></p><hr>
+
+<script>
+let submitCounter = localStorage.getItem("submitCounter") || 0;
+submitCount.innerText = submitCounter;
+
+function trackForm(e){
+  e.preventDefault();
+  submitCounter++;
+  localStorage.setItem("submitCounter", submitCounter);
+  submitCount.innerText = submitCounter;
+}
+</script>
+<!-- task 25 -->
+ <h1>25.Build a Session Timeout App.</h1>
+ <p id="msg">Active Session</p><hr>
+
+<script>
+setTimeout(()=>{
+  msg.innerText = "Session Expired";
+}, 5000);
+</script>
+<!-- task 26 -->
+ <h1>26.Create a Settings Management App.</h1>
+ <select onchange="save(this.value)">
+<option value="">Select Theme</option>
+<option value="dark">Dark</option>
+<option value="light">Light</option>
+</select><hr>
+
+<script>
+document.body.className = localStorage.getItem("theme") || "";
+
+function save(val){
+  localStorage.setItem("theme", val);
+  document.body.className = val;
+}
+</script>
+
+<style>
+.dark{background:#222;color:#fff}
+.light{background:#fff;color:#000}
+</style>
+<!-- task 27 -->
+ <h1>27. Build a Dynamic Dropdown App</h1>
+
+<select onchange="loadItems(this.value)">
+  <option value="">Select Category</option>
+  <option value="fruits">Fruits</option>
+  <option value="cars">Cars</option>
+</select>
+
+<br><br><hr>
+
+<select id="items">
+  <option>Select an item</option>
+</select>
+
+<script>
+const categoryData = {
+  fruits: ["Apple", "Banana", "Orange"],
+  cars: ["BMW", "Audi", "Tesla"]
+};
+
+function loadItems(category) {
+  const itemsDropdown = document.getElementById("items");
+  itemsDropdown.innerHTML = "";
+
+  if (!category) {
+    itemsDropdown.innerHTML = "<option>Select an item</option>";
+    return;
+  }
+
+  categoryData[category].forEach(item => {
+    const option = document.createElement("option");
+    option.textContent = item;
+    itemsDropdown.appendChild(option);
+  });
+}
+</script>
+<!-- task 28 -->
+ <h1>28.Create a Search + Highlight App.</h1>
+ <input onkeyup="highlight()" id="search">
+<p id="text">JavaScript is very powerful</p><hr>
+
+<script>
+function highlight(){
+  let t = text.innerText;
+  let s = search.value;
+  text.innerHTML = t.replace(s, `<mark>${s}</mark>`);
+}
+</script>
+<!-- task 29 -->
+ <h1>29.Build a Progress Tracker App.</h1>
+ <button onclick="add()">Complete Task</button>
+<div style="width:200px;background:#ddd">
+<div id="bar" style="height:20px;width:0;background:green"></div>
+</div><hr>
+
+<script>
+let p=0;
+function add(){
+  if(p<100){ p+=20; bar.style.width=p+"%"; }
+}
+</script>
+<!-- task 30 -->
+ <h1>30.Create a Client-Side Validation Library.</h1>
+ <input id="email">
+<button onclick="validate()">Check</button>
+<p id="msg"></p><hr>
+
+<script>
+function required(v){ return v !== ""; }
+function email(v){ return v.includes("@"); }
+
+function validate(){
+  if(!required(email.value)) msg.innerText="Required";
+  else if(!email(email.value)) msg.innerText="Invalid Email";
+  else msg.innerText="Valid";
+}
+</script>
+<!-- SAFE TASK 31 -->
+<h1>31.Build a Mini Admin Panel.</h1>
+<button onclick="task31_show('users')">Users</button>
+<button onclick="task31_show('settings')">Settings</button>
+<div id="task31_content"></div><hr>
+
+<script>
+function task31_show(section){
+  const c = document.getElementById("task31_content");
+  c.innerHTML = section === "users"
+    ? "<h3>User Management</h3>"
+    : "<h3>Admin Settings</h3>";
+}
+</script>
+
+<!-- SAFE TASK 32 -->
+<h1>32.Create a User Activity Log App.</h1>
+<button onclick="task32_log('Login')">Login</button>
+<button onclick="task32_log('Logout')">Logout</button>
+<ul id="task32_logs"></ul><hr>
+
+<script>
+let task32_data = JSON.parse(localStorage.getItem("task32_logs")) || [];
+
+function task32_log(action){
+  task32_data.push(action + " at " + new Date().toLocaleTimeString());
+  localStorage.setItem("task32_logs", JSON.stringify(task32_data));
+  task32_render();
+}
+
+function task32_render(){
+  task32_logs.innerHTML = "";
+  task32_data.forEach(l => task32_logs.innerHTML += `<li>${l}</li>`);
+}
+task32_render();
+</script>
+<!-- task 33 -->
+ <h1>33.Build a Offline Data Handling App.</h1>
+ <textarea id="data" onkeyup="save()"></textarea>
+<p>Status: Saved Offline</p><hr>
+
+<script>
+data.value = localStorage.getItem("offlineData") || "";
+
+function save(){
+  localStorage.setItem("offlineData", data.value);
+}
+</script>
+<!-- task 34 -->
+ <!-- task 34 (FIXED) -->
+<h1>34. Create a Form Wizard with Conditional Steps.</h1>
+
+<div id="t34_step1">
+  <select id="t34_type">
+    <option value="">Select Type</option>
+    <option value="student">Student</option>
+    <option value="employee">Employee</option>
+  </select>
+  <button onclick="t34_next()">Next</button>
+</div>
+
+<div id="t34_step2" style="display:none">
+  <input placeholder="Extra Info">
+</div><hr>
+
+<script>
+function t34_next(){
+  if(t34_type.value){
+    t34_step1.style.display = "none";
+    t34_step2.style.display = "block";
+  }
+}
+</script>
+<!-- task 35 -->
+ <!-- task 35 (FIXED) -->
+<h1>35. Build a Dashboard Notification Center.</h1>
+<button onclick="t35_add()">Add Notification</button>
+<ul id="t35_notify"></ul><hr>
+
+<script>
+function t35_add(){
+  t35_notify.innerHTML +=
+    `<li>New Alert at ${new Date().toLocaleTimeString()}</li>`;
+}
+</script>
+<!-- task 36 -->
+ <h1>36.Create a Responsive Grid Layout App.</h1>
+ <div class="grid">
+  <div>1</div><div>2</div><div>3</div><div>4</div>
+</div><hr>
+
+<style>
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(100px,1fr));
+  gap:10px;
+}
+.grid div{background:#ddd;padding:20px;text-align:center;}
+</style>
+<!-- task 37 -->
+ <h1>37.Build a User Feedback Analyzer App.</h1>
+ <textarea id="fb"></textarea>
+<button onclick="analyze()">Analyze</button>
+<p id="result"></p><hr>
+
+<script>
+function analyze(){
+  let t = fb.value.toLowerCase();
+  result.innerText = t.includes("good") ? "Positive" : "Needs Improvement";
+}
+</script>
+<!-- task 38 -->
+ <!-- task 38 (FIXED) -->
+<h1>38.Create a State Management Mini-App.</h1>
+<p id="t38_count">0</p>
+<button onclick="t38_inc()">+</button><hr>
+
+<script>
+let t38_state = { count: 0 };
+
+function t38_inc(){
+  t38_state.count++;
+  document.getElementById("t38_count").innerText = t38_state.count;
+}
+</script>
+<!-- task 39 -->
+ <h1>39.Build a Tab Management System.</h1>
+ <button onclick="openTab('home')">Home</button>
+<button onclick="openTab('about')">About</button>
+
+<div id="home">Home Content</div>
+<div id="about" style="display:none">About Content</div><hr>
+
+<script>
+function openTab(tab){
+  home.style.display="none";
+  about.style.display="none";
+  document.getElementById(tab).style.display="block";
+}
+</script>
+<!-- task 40 -->
+ <h1>40.Create a Search & Filter Dashboard.</h1>
+ <input onkeyup="filter()" id="search">
+<ul id="list">
+<li>Admin</li><li>User</li><li>Manager</li>
+</ul><hr>
+
+<script>
+function filter(){
+  let v = search.value.toLowerCase();
+  document.querySelectorAll("li").forEach(i=>{
+    i.style.display = i.innerText.toLowerCase().includes(v) ? "" : "none";
+  });
+}
+</script>
+<!-- 41. FORM RULES ENGINE -->
+<section>
+<h1>41.Build a Form Rules Engine App.</h1>
+<select id="role" onchange="ruleCheck()">
+<option value="">Select Role</option>
+<option value="student">Student</option>
+<option value="employee">Employee</option>
+</select>
+<input id="idField" placeholder="Employee ID" class="hidden"><hr>
+<script>
+function ruleCheck(){
+  idField.classList.toggle("hidden", role.value!=="employee");
+}
+</script>
+</section>
+
+<!-- 42. LOGIN ATTEMPT LIMIT -->
+<section>
+<h1>42.Create a Login Attempt Limit App.</h1>
+<input id="pwd" type="password">
+<button onclick="checkLogin()">Login</button>
+<p id="attemptMsg"></p><hr>
+<script>
+let attempts=0;
+function checkLogin(){
+  if(pwd.value==="admin"){
+    attemptMsg.innerText="Login Success";
+  }else{
+    attempts++;
+    attemptMsg.innerText="Failed Attempts: "+attempts;
+    if(attempts>=3) attemptMsg.innerText="Account Locked";
+  }
+}
+</script>
+</section>
+
+<!-- 43. DYNAMIC CONTENT LOADER -->
+<section>
+<h1>43.Build a Dynamic Content Loader App.</h1>
+<button onclick="loadContent()">Load</button>
+<div id="content"></div><hr>
+<script>
+function loadContent(){
+  content.innerHTML="<p>Content Loaded Dynamically!</p>";
+}
+</script>
+</section>
+
+<!-- 44. SIMPLE REPORTING DASHBOARD -->
+<section>
+<h1>44.Create a Simple Reporting Dashboard.</h1>
+<div class="card">Users: 20</div>
+<div class="card">Sales: ₹5000</div>
+</section><hr>
+
+<!-- 45. KEYBOARD ACCESSIBILITY -->
+<section>
+<h1>45.Build a Keyboard Accessibility App.</h1>
+<button onkeydown="if(event.key==='Enter')alert('Accessible!')">
+Press Enter
+</button>
+</section><hr>
+
+<!-- 46. UI ERROR HANDLING -->
+<section>
+<h1>46.Create a UI Error Handling System.</h1>
+<input id="num" placeholder="Enter number">
+<button onclick="safeCalc()">Submit</button>
+<p id="err"></p><hr>
+<script>
+function safeCalc(){
+  try{
+    if(isNaN(num.value)) throw "Invalid Number";
+    err.innerText="Valid Input";
+  }catch(e){
+    err.innerText=e;
+  }
+}
+</script>
+</section>
+
+<!-- 47. DASHBOARD THEME CUSTOMIZER -->
+<section>
+<h1>47.Build a Dashboard Theme Customizer.</h1>
+<button onclick="toggleTheme()">Toggle Theme</button><hr>
+<script>
+function toggleTheme(){
+  document.body.classList.toggle("dark");
+}
+</script>
+</section>
+
+<!-- 48. USER ONBOARDING FLOW -->
+<section>
+<h1>48.Create a User Onboarding Flow App.</h1>
+<p id="step">Welcome</p>
+<button onclick="nextStep()">Next</button><hr>
+<script>
+let s=0;
+const steps=["Welcome","Profile Setup","Done"];
+function nextStep(){
+  s++;
+  step.innerText=steps[s]||"Completed";
+}
+</script>
+</section>
+
+<!-- 49. CLIENT-SIDE ROUTING -->
+<section>
+<h1>49.Build a Client-Side Routing App.</h1>
+<button onclick="route('home')">Home</button>
+<button onclick="route('about')">About</button>
+<div id="view"></div><hr>
+<script>
+function route(page){
+  view.innerHTML = page==="home" ? "Home Page" : "About Page";
+}
+</script>
+</section>
+
+<!-- 50. COMPLETE INTERVIEW MINI APP -->
+<section>
+<h1>50.Create a Complete Interview-Ready Mini Application combining form, dashboard, storage, and validation.</h1>
+
+<input id="iname" placeholder="Name">
+<input id="iemail" placeholder="Email">
+<button onclick="saveData()">Save</button>
+
+<div id="dashboard"></div>
+<p id="ivalid"></p>
+
+<script>
+function saveData(){
+  if(!iemail.value.includes("@")){
+    ivalid.innerText="Invalid Email";
+    return;
+  }
+  localStorage.setItem("user",
+    JSON.stringify({name:iname.value,email:iemail.value})
+  );
+  renderDash();
+}
+function renderDash(){
+  let u = JSON.parse(localStorage.getItem("user"));
+  if(u){
+    dashboard.innerHTML = `
+      <h4>Dashboard</h4>
+      <p>Name: ${u.name}</p>
+      <p>Email: ${u.email}</p>
+    `;
+  }
+}
+renderDash();
+</script>
+</section>
+</body>
+</html>
